@@ -404,6 +404,11 @@
             "total": 1724,
             "bookcode": "MIRACLE",
             "title": "Miracle"
+        },
+        {
+            "total": 2827,
+            "bookcode": "GOLD",
+            "title": "Gold"
         }
     ]
 }
