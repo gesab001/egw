@@ -1,5 +1,5 @@
 
-f = open("egw_text.txt", "r")
+f = open("egw-comp.txt", "r")
 string = f.read()
 #print(string)
 import re

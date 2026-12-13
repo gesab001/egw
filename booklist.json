@@ -409,6 +409,11 @@
             "total": 2827,
             "bookcode": "GOLD",
             "title": "Gold"
+        },
+        {
+            "total": 152,
+            "bookcode": "ADULTERY",
+            "title": "Adultery"
         }
     ]
 }
