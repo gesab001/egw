@@ -17,12 +17,18 @@ references = re.findall(pattern, string )
 
 print(len(paraList))
 print(len(references))
-keyword = input("word to search: ")
+keyword_search = input("word or words to search, (separate words by comma), type root word first: ")
 
+keywordlist = keyword_search.split(",")
+print(keywordlist)
+proceed = input("confirm to look for these words")
 
-os.mkdir(keyword.upper())
+rootword = keywordlist[0]
+os.mkdir(rootword.upper())
 index = 0
-for x in range(0, len(paraList)):
+
+for keyword in keywordlist:
+ for x in range(0, len(paraList)):
   word = paraList[x].strip()
   if keyword in word.lower():
     reference = references[x]
@@ -38,7 +44,7 @@ for x in range(0, len(paraList)):
     print ("par: " + par)
     index = index + 1
     print("index: " + str(index))
-    filenameBookCode = keyword.upper()
+    filenameBookCode = rootword.upper()
     filename = "book_"+filenameBookCode+"_id_"+str(index)+".json"#book_DA_id_2122.json
     jsonObj = {"word": word, "paragraph": int(par), "bookcode": bookCode, "page": int(page)}
     print("filename: " + filename)
@@ -49,10 +55,10 @@ for x in range(0, len(paraList)):
           json.dump(jsonObj, outfile, indent=4)
 
 
-paragraphs = os.listdir(keyword.upper())
+paragraphs = os.listdir(rootword.upper())
 totalP = len(paragraphs)
-bookCode = keyword.upper()
-title = keyword.title()
+bookCode = rootword.upper()
+title = rootword.title()
 jsonObj = {"total": totalP, "bookcode": bookCode, "title": title}
 fopen = open("../booklist.json", "r")
 booklistjsonstring = fopen.read()
@@ -88,6 +94,6 @@ except:
 #if proceed=="y":
 
 import subprocess
-command = "cd .. && cd .. && py pushtogit.py"
-subprocess.call(command, shell=True)
+command = "cd .. && cd .. && python pushtogit.py"
+#subprocess.call(command, shell=True)
    
